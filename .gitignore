@@ -1,0 +1,26 @@
+gitignore
+# macOS
+.DS_Store
+
+# Xcode: per-user state (window layout, breakpoints, scheme choices)
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Xcode build output (normally in ~/Library, but in case it lands here)
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Exported recordings and Create ML artifacts (see note below)
+*.zip
+*.mlmodel
+*.mlpackage/
+PunchTrainer.mlproj/Snapshots/

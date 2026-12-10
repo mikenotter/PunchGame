@@ -1,0 +1,121 @@
+{
+  "activityEntities" : [
+    "experimentCreated",
+    [
+      {
+        "createdDate" : "2026-12-09T23:21:20Z",
+        "event" : "experimentCreated",
+        "id" : "C28F5904-A29C-4A31-BD08-A61801307C3F",
+        "subtitle" : "PunchTrainer 1",
+        "title" : "Model Source Created"
+      }
+    ]
+  ],
+  "createdDate" : "2026-12-09T23:21:20Z",
+  "evaluationContainerEntity" : {
+    "createdDate" : "2026-12-09T23:21:20Z",
+    "evaluationEntities" : [
+
+    ],
+    "id" : "6412a7e8-7ec9-4628-868f-7ae0598f47be",
+    "modifiedDate" : "2026-12-09T23:21:20Z",
+    "previewType" : "activityClassifier",
+    "testingEvaluationEntity" : {
+      "analysedDataType" : "none",
+      "createdDate" : "2026-12-09T23:21:20Z",
+      "dataResult" : {
+        "createdDate" : "2026-12-09T23:21:20Z"
+      },
+      "id" : "25741e3e-4d4c-457c-9b35-7c97b62343ee"
+    },
+    "trainingEvaluationEntity" : {
+      "analysedDataType" : "none",
+      "createdDate" : "2026-12-09T23:21:20Z",
+      "dataResult" : {
+        "createdDate" : "2026-12-09T23:21:20Z"
+      },
+      "id" : "44652440-eb24-4fdb-aeae-a4c84d938960"
+    },
+    "validationEvaluationEntity" : {
+      "analysedDataType" : "auto",
+      "createdDate" : "2026-12-09T23:21:20Z",
+      "dataResult" : {
+        "createdDate" : "2026-12-09T23:21:20Z"
+      },
+      "id" : "9614f655-99a1-48dd-aa27-47d25f8e4ffb"
+    }
+  },
+  "evaluationEntity" : {
+    "analysedDataType" : "none",
+    "dataResult" : {
+
+    },
+    "id" : "ca5b9e5f-7682-423f-91c3-8e8bdf94db8a"
+  },
+  "evaluationState" : "uninitialized",
+  "id" : "C17978B9-BBAC-41CA-8A37-769829F62E16",
+  "modelEntity" : {
+    "createdDate" : "2026-12-09T23:21:20Z",
+    "experimentID" : "C17978B9-BBAC-41CA-8A37-769829F62E16",
+    "id" : "E49B7638-8EEC-4068-B769-964A312A0BB3",
+    "modifiedDate" : "2026-12-09T23:21:20Z",
+    "title" : "",
+    "version" : "1.0"
+  },
+  "modifiedDate" : "2026-12-09T23:21:20Z",
+  "preferredFilename" : "PunchTrainer 1",
+  "settingEntity" : {
+    "algorithmType" : "maxEnt",
+    "augmentations" : [
+
+    ],
+    "featureNames" : [
+
+    ],
+    "handActionClassifierAugmentations" : [
+
+    ],
+    "handPoseClassifierAugmentations" : [
+
+    ],
+    "harVideoAugmentations" : 0,
+    "seedType" : "default",
+    "taskType" : "activityClassifier",
+    "transferLearningEmbeddingType" : "dynamic"
+  },
+  "snapshotRole" : {
+    "withoutSnapshots" : 0
+  },
+  "state" : "uninitialized",
+  "title" : "PunchTrainer 1",
+  "trainingEntity" : {
+    "analysedDataType" : "choose",
+    "checkpointMetrics" : {
+
+    },
+    "dataResult" : {
+      "createdDate" : "2026-12-09T23:21:20Z"
+    },
+    "featureExtractionCheckpointMayBeAvailable" : false,
+    "progress" : [
+
+    ],
+    "snapshottableCheckpoints" : {
+
+    }
+  },
+  "validationEntity" : {
+    "analysedDataType" : "auto",
+    "dataResult" : {
+      "createdDate" : "2026-12-09T23:21:20Z"
+    },
+    "splitOptions" : {
+      "strategy" : {
+        "automatic" : {
+
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

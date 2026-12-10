@@ -1,0 +1,29 @@
+{
+  "activityEntities" : [
+    "projectCreated",
+    [
+      {
+        "createdDate" : "2026-12-09T23:21:20Z",
+        "event" : "projectCreated",
+        "id" : "7DB9B14A-02F3-495F-AA5A-C51E24441CC5",
+        "subtitle" : "PunchTrainer",
+        "title" : "Project Created"
+      }
+    ]
+  ],
+  "authorName" : "Michael Notter",
+  "createdDate" : "2026-12-09T23:21:20Z",
+  "description" : "",
+  "id" : "69942331-CB5E-45DD-A9A8-9A4FD520EBE1",
+  "license" : "",
+  "location" : "",
+  "modifiedDate" : "2026-12-09T23:21:20Z",
+  "projectName" : "PunchTrainer",
+  "settingsEntity" : {
+    "snapshotOnExtendTraining" : true,
+    "snapshotOnResumeTraining" : false
+  },
+  "taskType" : "activityClassifier",
+  "title" : "Activity Classification",
+  "version" : "1.1"
+}
