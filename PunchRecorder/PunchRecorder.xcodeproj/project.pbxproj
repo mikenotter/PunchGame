@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0A0000000000000000000030 /* PunchRecorderWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000005 /* PunchRecorderWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0A0000000000000000000033 /* PunchClassifier_v1.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 0A000000000000000000000D /* PunchClassifier_v1.mlmodel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,7 @@
 		0A000000000000000000000A /* iOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "iOS-Info.plist"; sourceTree = "<group>"; };
 		0A000000000000000000000B /* Watch-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Watch-Info.plist"; sourceTree = "<group>"; };
 		0A000000000000000000000C /* Watch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Watch.entitlements; sourceTree = "<group>"; };
+		0A000000000000000000000D /* PunchClassifier_v1.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = PunchClassifier_v1.mlmodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -85,6 +87,7 @@
 				0A0000000000000000000006 /* PunchRecorder */,
 				0A0000000000000000000007 /* PunchRecorderWatch */,
 				0A0000000000000000000009 /* Config */,
+				0A000000000000000000000E /* Models */,
 				0A0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -106,6 +109,15 @@
 				0A000000000000000000000C /* Watch.entitlements */,
 			);
 			path = Config;
+			sourceTree = "<group>";
+		};
+		0A000000000000000000000E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0A000000000000000000000D /* PunchClassifier_v1.mlmodel */,
+			);
+			name = Models;
+			path = ../Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -219,6 +231,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A0000000000000000000033 /* PunchClassifier_v1.mlmodel in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

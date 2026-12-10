@@ -40,6 +40,14 @@ struct ContentView: View {
                      : "Not streaming — tap Stream on the watch")
                     .foregroundStyle(receiver.isWatchStreaming ? .green : .secondary)
             }
+            LabeledContent("Packets", value: "\(receiver.packetsReceived) received")
+            if receiver.packetsUnreadable > 0 {
+                Text("\(receiver.packetsUnreadable) unreadable packets: watch sent format "
+                     + "v\(receiver.lastUnreadableVersion.map(String.init) ?? "?"), phone expects "
+                     + "v\(MotionPacket.version). Reinstall both apps from the same build.")
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
         }
     }
 

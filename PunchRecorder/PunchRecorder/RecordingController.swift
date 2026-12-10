@@ -27,7 +27,7 @@ final class RecordingController {
     init(store: RecordingStore, receiver: WatchReceiver) {
         self.store = store
         self.receiver = receiver
-        receiver.onSamples = { [weak self] in self?.append($0) }
+        receiver.addSampleListener { [weak self] in self?.append($0) }
     }
 
     /// - Parameters:

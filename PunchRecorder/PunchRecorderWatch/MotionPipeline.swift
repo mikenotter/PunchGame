@@ -3,8 +3,16 @@ import WatchConnectivity
 
 struct StreamStats: Sendable {
     var samples = 0
+    /// Packets handed to WatchConnectivity.
     var packetsSent = 0
-    var packetsDropped = 0
+    /// Sent packets whose delivery then failed (see `lastError`).
+    var packetsFailed = 0
+    /// Packets never sent because the phone wasn't reachable.
+    var packetsSkipped = 0
+    /// Most recent delivery error, e.g. "WCErrorDomain 7007: …".
+    var lastError: String?
+
+    var packetsLost: Int { packetsFailed + packetsSkipped }
 }
 
 /// Reads CMDeviceMotion on a background queue, batches samples and sends them to the phone.
@@ -51,8 +59,7 @@ final class MotionPipeline: @unchecked Sendable {
             timestamp: dm.timestamp,
             accX: Float(dm.userAcceleration.x), accY: Float(dm.userAcceleration.y), accZ: Float(dm.userAcceleration.z),
             gravX: Float(dm.gravity.x), gravY: Float(dm.gravity.y), gravZ: Float(dm.gravity.z),
-            gyroX: Float(dm.rotationRate.x), gyroY: Float(dm.rotationRate.y), gyroZ: Float(dm.rotationRate.z),
-            roll: Float(dm.attitude.roll), pitch: Float(dm.attitude.pitch), yaw: Float(dm.attitude.yaw)
+            gyroX: Float(dm.rotationRate.x), gyroY: Float(dm.rotationRate.y), gyroZ: Float(dm.rotationRate.z)
         )
         batch.append(sample)
         stats.samples += 1
@@ -66,13 +73,21 @@ final class MotionPipeline: @unchecked Sendable {
 
         let session = WCSession.default
         if session.activationState == .activated && session.isReachable {
-            session.sendMessageData(data, replyHandler: nil) { [weak self] _ in
-                self?.queue.addOperation { self?.stats.packetsDropped += 1 }
+            session.sendMessageData(data, replyHandler: nil) { [weak self] error in
+                let ns = error as NSError
+                let description = "\(ns.domain) \(ns.code): \(ns.localizedDescription)"
+                self?.queue.addOperation { self?.recordFailure(description) }
             }
             stats.packetsSent += 1
         } else {
-            stats.packetsDropped += 1
+            stats.packetsSkipped += 1
         }
+        onStats?(stats)
+    }
+
+    private func recordFailure(_ description: String) {
+        stats.packetsFailed += 1
+        stats.lastError = description
         onStats?(stats)
     }
 }

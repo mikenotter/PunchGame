@@ -10,13 +10,22 @@ final class WatchReceiver: NSObject {
     private(set) var isReachable = false
     private(set) var isWatchStreaming = false
     private(set) var measuredRate: Double = 0
+    private(set) var packetsReceived = 0
+    /// Packets that arrived but couldn't be decoded (usually a watch/phone build mismatch).
+    private(set) var packetsUnreadable = 0
+    /// Format version byte of the last unreadable packet, if any.
+    private(set) var lastUnreadableVersion: UInt8?
     /// Rolling window of the most recent samples, for the live charts.
     private(set) var liveSamples: [MotionSample] = []
 
     let liveWindowSeconds: Double = 3
 
-    /// Called on the main actor for every received batch.
-    @ObservationIgnored var onSamples: (([MotionSample]) -> Void)?
+    /// Called on the main actor for every received batch (recorder, detector, …).
+    @ObservationIgnored private var sampleListeners: [([MotionSample]) -> Void] = []
+
+    func addSampleListener(_ listener: @escaping ([MotionSample]) -> Void) {
+        sampleListeners.append(listener)
+    }
 
     override init() {
         super.init()
@@ -33,7 +42,13 @@ final class WatchReceiver: NSObject {
                             replyHandler: nil, errorHandler: nil)
     }
 
+    fileprivate func recordUnreadable(version: UInt8?) {
+        packetsUnreadable += 1
+        lastUnreadableVersion = version
+    }
+
     fileprivate func ingest(_ samples: [MotionSample]) {
+        packetsReceived += 1
         guard !samples.isEmpty else { return }
         isWatchStreaming = true
 
@@ -47,7 +62,7 @@ final class WatchReceiver: NSObject {
             measuredRate = Double(liveSamples.count - 1) / (last.timestamp - first.timestamp)
         }
 
-        onSamples?(samples)
+        for listener in sampleListeners { listener(samples) }
     }
 
     fileprivate struct SessionState: Sendable {
@@ -91,7 +106,13 @@ final class WatchReceiver: NSObject {
 
 extension WatchReceiver: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
-        guard let samples = MotionPacket.decode(messageData) else { return }
+        guard let samples = MotionPacket.decode(messageData) else {
+            let version = messageData.first
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated { self.recordUnreadable(version: version) }
+            }
+            return
+        }
         // DispatchQueue.main preserves FIFO order of packets.
         DispatchQueue.main.async {
             MainActor.assumeIsolated { self.ingest(samples) }

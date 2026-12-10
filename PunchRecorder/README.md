@@ -29,4 +29,7 @@ and exports them as CSV in the folder-per-label layout Create ML's Activity Clas
 | gyroX/Y/Z | rotation rate (rad/s) |
 
 In Create ML, select the nine `acc*`, `grav*` and `gyro*` columns as features (not
-`timestamp`) and set the sample rate to 100 Hz.
+`timestamp`). Set Create ML's Sample Rate to 100 (Hz) to match the watch. It still assumes
+evenly spaced rows (it doesn't read `timestamp`), so recordings with gaps should be discarded.
+Check whether your version's Prediction Window Size is in samples or seconds (at 100 Hz,
+50 samples = 0.5 s).

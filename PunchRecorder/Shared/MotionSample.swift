@@ -5,36 +5,29 @@ import Foundation
 /// - `acc*`  : user acceleration (gravity removed), in g
 /// - `grav*` : gravity vector, in g  (raw accelerometer = acc + grav)
 /// - `gyro*` : rotation rate (gyroscope), in rad/s
-/// - `roll/pitch/yaw` : attitude, in radians
+///
+/// Attitude (roll/pitch/yaw) is deliberately not captured: yaw's reference changes every
+/// session and roll/pitch are redundant with gravity.
 struct MotionSample: Sendable {
     var timestamp: Double            // seconds since watch boot
     var accX: Float, accY: Float, accZ: Float
     var gravX: Float, gravY: Float, gravZ: Float
     var gyroX: Float, gyroY: Float, gyroZ: Float
-    var roll: Float, pitch: Float, yaw: Float
 
-    static let floatCount = 12
+    static let floatCount = 9
 
-    /// Everything sent over the wire (includes attitude, which the CSV leaves out).
+    /// Value order used by both the wire format and the CSV.
     var floats: [Float] {
-        [accX, accY, accZ, gravX, gravY, gravZ, gyroX, gyroY, gyroZ, roll, pitch, yaw]
-    }
-
-    // MARK: CSV
-    // Attitude (roll/pitch/yaw) is deliberately not exported: yaw's reference changes every
-    // session and roll/pitch are redundant with gravity.
-
-    static let csvHeader = "timestamp,accX,accY,accZ,gravX,gravY,gravZ,gyroX,gyroY,gyroZ"
-
-    private var csvFloats: [Float] {
         [accX, accY, accZ, gravX, gravY, gravZ, gyroX, gyroY, gyroZ]
     }
+
+    static let csvHeader = "timestamp,accX,accY,accZ,gravX,gravY,gravZ,gyroX,gyroY,gyroZ"
 
     /// CSV row with the timestamp expressed relative to `t0` (start of the recording).
     func csvRow(relativeTo t0: Double) -> String {
         var fields = [String(format: "%.4f", timestamp - t0)]
-        fields.reserveCapacity(10)
-        for value in csvFloats { fields.append(String(format: "%.6f", value)) }
+        fields.reserveCapacity(Self.floatCount + 1)
+        for value in floats { fields.append(String(format: "%.6f", value)) }
         return fields.joined(separator: ",")
     }
 }
@@ -44,15 +37,16 @@ extension MotionSample {
         self.init(timestamp: timestamp,
                   accX: f[0], accY: f[1], accZ: f[2],
                   gravX: f[3], gravY: f[4], gravZ: f[5],
-                  gyroX: f[6], gyroY: f[7], gyroZ: f[8],
-                  roll: f[9], pitch: f[10], yaw: f[11])
+                  gyroX: f[6], gyroY: f[7], gyroZ: f[8])
     }
 }
 
 /// Compact binary encoding for a batch of samples sent over WatchConnectivity.
-/// Layout: [version: UInt8] then per sample [timestamp: Float64][12 x Float32], little-endian.
+/// Layout: [version: UInt8] then per sample [timestamp: Float64][9 x Float32], little-endian.
+/// Bump `version` whenever the layout changes, so a mismatched watch/phone pair drops
+/// packets instead of misreading them.
 enum MotionPacket {
-    static let version: UInt8 = 1
+    static let version: UInt8 = 2   // v2: removed roll/pitch/yaw
     private static let sampleStride = 8 + MotionSample.floatCount * 4
 
     static func encode(_ samples: [MotionSample]) -> Data {
@@ -109,5 +103,7 @@ enum LinkMessage {
         static let tick = "tick"
         static let start = "start"
         static let stop = "stop"
+        /// A punch was detected (Detect tab). Watches without a specific case play their default.
+        static let detected = "detected"
     }
 }

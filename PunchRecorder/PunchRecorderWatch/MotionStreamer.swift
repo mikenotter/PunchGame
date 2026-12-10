@@ -15,7 +15,7 @@ final class MotionStreamer: NSObject {
     private(set) var errorMessage: String?
 
     let sampleRate: Double = 100   // CMMotionManager max on watchOS
-    let batchSize = 10             // 10 samples per packet → ~10 packets/s
+    let batchSize = 20             // 20 samples per packet → ~5 packets/s (up to 0.2 s added latency)
 
     @ObservationIgnored private let pipeline = MotionPipeline()
     @ObservationIgnored private let healthStore = HKHealthStore()

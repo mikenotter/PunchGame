@@ -24,3 +24,7 @@ DerivedData/
 *.mlmodel
 *.mlpackage/
 PunchTrainer.mlproj/Snapshots/
+PunchTrainer.mlproj/Checkpoints/
+
+# ...but keep models deliberately copied out for use (see Models/README.md)
+!Models/*.mlmodel

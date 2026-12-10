@@ -19,8 +19,17 @@ struct WatchContentView: View {
                           ok: streamer.isPhoneReachable)
                 statusRow("Workout", streamer.workoutState, ok: streamer.workoutState == "Running")
                 statusRow("Samples", "\(streamer.stats.samples)", ok: true)
-                statusRow("Packets", "\(streamer.stats.packetsSent) sent · \(streamer.stats.packetsDropped) lost",
-                          ok: streamer.stats.packetsDropped == 0)
+                statusRow("Packets",
+                          "\(streamer.stats.packetsSent) sent · \(streamer.stats.packetsFailed) failed · "
+                          + "\(streamer.stats.packetsSkipped) skipped",
+                          ok: streamer.stats.packetsLost == 0)
+
+                if let lastError = streamer.stats.lastError {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Last error").font(.caption2).foregroundStyle(.secondary)
+                        Text(lastError).font(.caption2).foregroundStyle(.orange)
+                    }
+                }
 
                 if let error = streamer.errorMessage {
                     Text(error).font(.footnote).foregroundStyle(.red)
